@@ -1,0 +1,32 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.nammamela">
+
+    <application
+        android:allowBackup="true"
+        android:label="NammaMela"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+        <!-- START SCREEN -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+        </activity>
+
+        <!-- ALL OTHER SCREENS -->
+        <activity android:name=".ProgramActivity" android:exported="false"/>
+        <activity android:name=".SeatBookingActivity" android:exported="false"/>
+        <activity android:name=".PaymentActivity" android:exported="false"/>
+        <activity android:name=".ReceiptActivity" android:exported="false"/>
+        <activity android:name=".FanWallActivity" android:exported="false"/>
+
+    </application>
+
+</manifest>
