@@ -3,6 +3,8 @@ package com.example.nammamela
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class ProgramActivity : AppCompatActivity() {
@@ -11,49 +13,71 @@ class ProgramActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_program)
 
-        // 🎤 MUSIC - Shreya Ghoshal
-        findViewById<Button>(R.id.btnMusic).setOnClickListener {
-            val intent = Intent(this, SeatBookingActivity::class.java)
+        val imgPoster = findViewById<ImageView>(R.id.imgPoster)
+        val txtProgram = findViewById<TextView>(R.id.txtProgram)
+        val txtActor = findViewById<TextView>(R.id.txtActor)
+        val txtVenue = findViewById<TextView>(R.id.txtVenue)
+        val txtPlace = findViewById<TextView>(R.id.txtPlace)
+        val txtDuration = findViewById<TextView>(R.id.txtDuration)
 
-            intent.putExtra("event", "Music Night")
-            intent.putExtra("actor", "Shreya Ghoshal")
-            intent.putExtra("duration", "2 Hours")
-            intent.putExtra("venue", "City Concert Hall")
+        val btnComedy = findViewById<Button>(R.id.btnComedy)
+        val btnDance = findViewById<Button>(R.id.btnDance)
+        val btnMusic = findViewById<Button>(R.id.btnMusic)
 
-            intent.putExtra("poster", R.drawable.music_poster)
-            intent.putExtra("actorImage", R.drawable.shreya)
+        val btnBookSeat = findViewById<Button>(R.id.btnBookSeat)
 
-            startActivity(intent)
+        var selectedProgram = "Comedy Show"
+
+        // DEFAULT
+        imgPoster.setImageResource(R.drawable.comedy_poster)
+        txtProgram.text = "Comedy Show"
+        txtActor.text = "Actor : Kapil Sharma"
+        txtVenue.text = "Venue : Town Hall"
+        txtPlace.text = "Place : Bangalore"
+        txtDuration.text = "Duration : 2 Hours"
+
+        btnComedy.setOnClickListener {
+
+            selectedProgram = "Comedy Show"
+
+            imgPoster.setImageResource(R.drawable.comedy_poster)
+            txtProgram.text = "Comedy Show"
+            txtActor.text = "Actor : Kapil Sharma"
+            txtVenue.text = "Venue : Town Hall"
+            txtPlace.text = "Place : Bangalore"
+            txtDuration.text = "Duration : 2 Hours"
         }
 
-        // 😂 COMEDY - Kapil Sharma
-        findViewById<Button>(R.id.btnComedy).setOnClickListener {
-            val intent = Intent(this, SeatBookingActivity::class.java)
+        btnDance.setOnClickListener {
 
-            intent.putExtra("event", "Comedy Show")
-            intent.putExtra("actor", "Kapil Sharma")
-            intent.putExtra("duration", "1.5 Hours")
-            intent.putExtra("venue", "Royal Auditorium")
+            selectedProgram = "Dance Show"
 
-            intent.putExtra("poster", R.drawable.comedy_poster)
-            intent.putExtra("actorImage", R.drawable.kapil)
-
-            startActivity(intent)
+            imgPoster.setImageResource(R.drawable.dance_poster)
+            txtProgram.text = "Dance Show"
+            txtActor.text = "Actor : Neha"
+            txtVenue.text = "Venue : Palace Ground"
+            txtPlace.text = "Place : Mysore"
+            txtDuration.text = "Duration : 3 Hours"
         }
 
-        // 💃 DANCE - Neha Rao
-        findViewById<Button>(R.id.btnDance).setOnClickListener {
+        btnMusic.setOnClickListener {
+
+            selectedProgram = "Music Concert"
+
+            imgPoster.setImageResource(R.drawable.music_poster)
+            txtProgram.text = "Music Concert"
+            txtActor.text = "Singer : Shreya"
+            txtVenue.text = "Venue : Open Theatre"
+            txtPlace.text = "Place : Chennai"
+            txtDuration.text = "Duration : 4 Hours"
+        }
+
+        btnBookSeat.setOnClickListener {
+
             val intent = Intent(this, SeatBookingActivity::class.java)
-
-            intent.putExtra("event", "Dance Fest")
-            intent.putExtra("actor", "Neha Rao")
-            intent.putExtra("duration", "3 Hours")
-            intent.putExtra("venue", "Grand Stadium")
-
-            intent.putExtra("poster", R.drawable.dance_poster)
-            intent.putExtra("actorImage", R.drawable.neha)
-
+            intent.putExtra("PROGRAM_NAME", selectedProgram)
             startActivity(intent)
+
         }
     }
 }

@@ -1,3 +1,25 @@
 <resources>
-    <string name="app_name">NammaMela</string>
+
+    <string name="app_name">Namma Mela</string>
+
+    <string name="payment_details">Payment Details</string>
+
+    <string name="name">Name</string>
+
+    <string name="mobile">Mobile</string>
+
+    <string name="seats">Seats</string>
+
+    <string name="amount">Amount</string>
+
+    <string name="pay_now">PAY NOW</string>
+
+    <string name="fan_wall">Fan Wall</string>
+
+    <string name="write_comment">Write comment</string>
+
+    <string name="post">POST</string>
+
+    <string name="delete_comments">DELETE COMMENTS</string>
+
 </resources>

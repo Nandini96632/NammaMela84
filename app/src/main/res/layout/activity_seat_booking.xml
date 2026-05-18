@@ -1,84 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center"
+    android:background="#FFFFFF">
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Your Seat"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:paddingBottom="20dp" />
 
-        <!-- POSTER -->
-        <ImageView
-            android:id="@+id/imgPoster"
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:scaleType="centerCrop"
-            android:contentDescription="Poster"/>
+    <!-- Seat Grid -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="5">
 
-        <!-- ACTOR IMAGE -->
-        <ImageView
-            android:id="@+id/imgActor"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="10dp"
-            android:contentDescription="Actor"/>
+        <!-- Row A -->
+        <Button android:id="@+id/A1" android:text="A1"/>
+        <Button android:id="@+id/A2" android:text="A2"/>
+        <Button android:id="@+id/A3" android:text="A3"/>
 
-        <!-- ACTOR NAME -->
-        <TextView
-            android:id="@+id/txtActor"
-            android:text="Actor Name"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"/>
+        <!-- Row B -->
+        <Button android:id="@+id/B1" android:text="B1"/>
+        <Button android:id="@+id/B2" android:text="B2"/>
+        <Button android:id="@+id/B3" android:text="B3"/>
 
-        <!-- DURATION -->
-        <TextView
-            android:id="@+id/txtDuration"
-            android:text="Duration"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"/>
+        <!-- Row C -->
+        <Button android:id="@+id/C1" android:text="C1"/>
+        <Button android:id="@+id/C2" android:text="C2"/>
+        <Button android:id="@+id/C3" android:text="C3"/>
 
-        <!-- VENUE -->
-        <TextView
-            android:id="@+id/txtVenue"
-            android:text="Venue"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"/>
+        <!-- Row D -->
+        <Button android:id="@+id/D1" android:text="D1"/>
+        <Button android:id="@+id/D2" android:text="D2"/>
+        <Button android:id="@+id/D3" android:text="D3"/>
 
-        <!-- PRICE -->
-        <TextView
-            android:id="@+id/txtPrice"
-            android:text="Total: ₹0"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"/>
+        <!-- Row E -->
+        <Button android:id="@+id/E1" android:text="E1"/>
+        <Button android:id="@+id/E2" android:text="E2"/>
+        <Button android:id="@+id/E3" android:text="E3"/>
 
-        <!-- SEATS GRID -->
-        <GridLayout
-            android:id="@+id/gridSeats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="3"
-            android:useDefaultMargins="true"
-            android:alignmentMode="alignMargins"
-            android:layout_marginTop="10dp"/>
+    </GridLayout>
 
-        <!-- PAY BUTTON -->
-        <Button
-            android:id="@+id/btnPay"
-            android:text="PAY NOW"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"/>
+    <!-- Book Button -->
+    <Button
+        android:id="@+id/btnBook"
+        android:layout_width="200dp"
+        android:layout_height="55dp"
+        android:text="BOOK SEAT"
+        android:layout_marginTop="25dp" />
 
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

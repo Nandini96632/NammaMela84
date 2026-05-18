@@ -1,14 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.nammamela">
 
     <application
         android:allowBackup="true"
-        android:label="NammaMela"
+        android:label="Namma Mela"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 
-        <!-- START SCREEN -->
+        <!-- MAIN LAUNCHER ACTIVITY -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -20,12 +22,25 @@
 
         </activity>
 
-        <!-- ALL OTHER SCREENS -->
-        <activity android:name=".ProgramActivity" android:exported="false"/>
-        <activity android:name=".SeatBookingActivity" android:exported="false"/>
-        <activity android:name=".PaymentActivity" android:exported="false"/>
-        <activity android:name=".ReceiptActivity" android:exported="false"/>
-        <activity android:name=".FanWallActivity" android:exported="false"/>
+        <!-- SEAT BOOKING -->
+        <activity
+            android:name=".SeatBookingActivity"
+            android:exported="false" />
+
+        <!-- PAYMENT -->
+        <activity
+            android:name=".PaymentActivity"
+            android:exported="false" />
+
+        <!-- RECEIPT -->
+        <activity
+            android:name=".ReceiptActivity"
+            android:exported="false" />
+
+        <!-- FAN WALL -->
+        <activity
+            android:name=".FanWallActivity"
+            android:exported="false" />
 
     </application>
 

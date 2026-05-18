@@ -1,130 +1,105 @@
 package com.example.nammamela
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.widget.*
+import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class SeatBookingActivity : AppCompatActivity() {
 
-    private lateinit var prefs: SharedPreferences
+    private lateinit var selectedButton: Button
+    private var selectedSeat = ""
+    private var amount = 0
 
-    private val selectedSeats = HashSet<String>()
-    private val bookedSeats = HashSet<String>()
-
-    private var totalAmount = 0
+    companion object {
+        val bookedSeats = mutableListOf<String>()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_seat_booking)
 
-        // UI elements
-        val imgPoster = findViewById<ImageView>(R.id.imgPoster)
-        val imgActor = findViewById<ImageView>(R.id.imgActor)
+        val seats = listOf(
+            findViewById<Button>(R.id.A1),
+            findViewById<Button>(R.id.A2),
+            findViewById<Button>(R.id.A3),
 
-        val txtActor = findViewById<TextView>(R.id.txtActor)
-        val txtDuration = findViewById<TextView>(R.id.txtDuration)
-        val txtVenue = findViewById<TextView>(R.id.txtVenue)
-        val txtPrice = findViewById<TextView>(R.id.txtPrice)
+            findViewById<Button>(R.id.B1),
+            findViewById<Button>(R.id.B2),
+            findViewById<Button>(R.id.B3),
 
-        val grid = findViewById<GridLayout>(R.id.gridSeats)
-        val btnPay = findViewById<Button>(R.id.btnPay)
+            findViewById<Button>(R.id.C1),
+            findViewById<Button>(R.id.C2),
+            findViewById<Button>(R.id.C3),
 
-        // Get data from ProgramActivity
-        val actor = intent.getStringExtra("actor")
-        val duration = intent.getStringExtra("duration")
-        val venue = intent.getStringExtra("venue")
+            findViewById<Button>(R.id.D1),
+            findViewById<Button>(R.id.D2),
+            findViewById<Button>(R.id.D3),
 
-        val poster = intent.getIntExtra("poster", 0)
-        val actorImage = intent.getIntExtra("actorImage", 0)
-
-        // Set details
-        txtActor.text = actor
-        txtDuration.text = duration
-        txtVenue.text = venue
-
-        if (poster != 0) imgPoster.setImageResource(poster)
-        if (actorImage != 0) imgActor.setImageResource(actorImage)
-
-        // Load saved booked seats (IMPORTANT for permanent booking)
-        prefs = getSharedPreferences("SEATS", MODE_PRIVATE)
-        bookedSeats.addAll(
-            prefs.getStringSet("bookedSeats", emptySet()) ?: emptySet()
+            findViewById<Button>(R.id.E1),
+            findViewById<Button>(R.id.E2),
+            findViewById<Button>(R.id.E3)
         )
 
-        // Seat layout
-        val rows = arrayOf("A", "B", "C")
+        for (seat in seats) {
 
-        for (r in rows) {
-            for (i in 1..3) {
+            if (bookedSeats.contains(seat.text.toString())) {
 
-                val seat = "$r$i"
-                val btn = Button(this)
-                btn.text = seat
+                seat.setBackgroundColor(Color.RED)
+                seat.isEnabled = false
+            }
 
-                // Already booked seats = RED & disabled
-                if (bookedSeats.contains(seat)) {
-                    btn.setBackgroundColor(Color.RED)
-                    btn.isEnabled = false
-                } else {
-                    btn.setBackgroundColor(Color.WHITE)
-                }
+            seat.setOnClickListener {
 
-                btn.setOnClickListener {
+                selectedButton = seat
+                selectedSeat = seat.text.toString()
 
-                    if (selectedSeats.contains(seat)) {
-                        selectedSeats.remove(seat)
-                        btn.setBackgroundColor(Color.WHITE)
+                amount =
+                    if (selectedSeat.startsWith("A") ||
+                        selectedSeat.startsWith("B") ||
+                        selectedSeat.startsWith("C")
+                    ) {
+                        1000
                     } else {
-                        selectedSeats.add(seat)
-                        btn.setBackgroundColor(Color.GREEN)
+                        700
                     }
 
-                    updatePrice(txtPrice)
-                }
+                seat.setBackgroundColor(Color.GREEN)
 
-                grid.addView(btn)
+                Toast.makeText(
+                    this,
+                    "Selected Seat : $selectedSeat",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
-        // Payment button
-        btnPay.setOnClickListener {
+        val btnBook = findViewById<Button>(R.id.btnBook)
 
-            // Save seats permanently
-            bookedSeats.addAll(selectedSeats)
+        btnBook.setOnClickListener {
 
-            prefs.edit()
-                .putStringSet("bookedSeats", bookedSeats)
-                .apply()
+            if (selectedSeat.isEmpty()) {
 
-            val intent = Intent(this, PaymentActivity::class.java)
+                Toast.makeText(
+                    this,
+                    "Select a seat",
+                    Toast.LENGTH_SHORT
+                ).show()
 
-            intent.putExtra("seats", selectedSeats.joinToString(","))
-            intent.putExtra("amount", totalAmount)
-            intent.putExtra("actor", actor)
-            intent.putExtra("venue", venue)
-            intent.putExtra("duration", duration)
+            } else {
 
-            startActivity(intent)
-        }
-    }
+                bookedSeats.add(selectedSeat)
 
-    // PRICE CALCULATION
-    private fun updatePrice(txtPrice: TextView) {
+                val intent =
+                    Intent(this, PaymentActivity::class.java)
 
-        totalAmount = 0
+                intent.putExtra("SEATS", selectedSeat)
+                intent.putExtra("AMOUNT", amount.toString())
 
-        for (seat in selectedSeats) {
-            totalAmount += when (seat[0]) {
-                'A' -> 1000
-                'B' -> 500
-                'C' -> 300
-                else -> 0
+                startActivity(intent)
             }
         }
-
-        txtPrice.text = "Total: ₹$totalAmount"
     }
 }

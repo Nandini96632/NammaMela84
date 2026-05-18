@@ -12,18 +12,27 @@ class ReceiptActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_receipt)
 
-        val txt = findViewById<TextView>(R.id.txtReceipt)
+        val txtReceipt = findViewById<TextView>(R.id.txtReceipt)
+        val btnFanWall = findViewById<Button>(R.id.btnFanWall)
 
-        val name = intent.getStringExtra("name") ?: ""
-        val mobile = intent.getStringExtra("mobile") ?: ""
-        val seats = intent.getStringExtra("seats") ?: ""
-        val amount = intent.getIntExtra("amount", 0)
+        val name = intent.getStringExtra("NAME")
+        val mobile = intent.getStringExtra("MOBILE")
+        val seats = intent.getStringExtra("SEATS")
+        val amount = intent.getStringExtra("AMOUNT")
 
-        txt.text =
-            "Name: $name\nMobile: $mobile\nSeats: $seats\nAmount: ₹$amount"
+        txtReceipt.text =
+            "Booking Successful\n\n" +
+                    "Name : $name\n" +
+                    "Mobile : $mobile\n" +
+                    "Seats : $seats\n" +
+                    "Amount : ₹$amount"
 
-        findViewById<Button>(R.id.btnFanWall).setOnClickListener {
-            startActivity(Intent(this, FanWallActivity::class.java))
+        btnFanWall.setOnClickListener {
+
+            startActivity(
+                Intent(this, FanWallActivity::class.java)
+            )
+
         }
     }
 }

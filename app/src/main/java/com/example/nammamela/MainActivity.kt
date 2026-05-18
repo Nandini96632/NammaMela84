@@ -14,7 +14,8 @@ class MainActivity : AppCompatActivity() {
         val btnStart = findViewById<Button>(R.id.btnStart)
 
         btnStart.setOnClickListener {
-            startActivity(Intent(this, ProgramActivity::class.java))
+            val intent = Intent(this, SeatBookingActivity::class.java)
+            startActivity(intent)
         }
     }
 }
